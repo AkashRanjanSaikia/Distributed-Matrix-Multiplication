@@ -8,28 +8,30 @@ Terminal-only Python program that multiplies large matrices by splitting them in
 
 ## How it works
 
-1. Rank 0 generates two random square matrices **A** and **B**.
-2. The matrices are split into a 2-D grid of blocks.
-3. MPI processes are arranged in a process grid (for 4 processes: 2 × 2).
-4. Each process receives the A block-rows and B block-columns it needs (`MPI_Scatter`).
-5. Each process computes its assigned output blocks of **C = A × B**.
-6. Rank 0 collects the blocks (`MPI_Gather`), rebuilds C, and checks it against a sequential NumPy result.
+One process is the **main process**. It starts the job and collects the answer. The other processes only do their share of the multiply.
 
-Example with 1000 × 1000 matrices, 100 × 100 blocks, and 4 processes:
+1. The main process creates two random square matrices, **A** and **B**.
+2. Those matrices are cut into smaller blocks.
+3. The processes are arranged in a grid. With 4 processes, the grid is 2 × 2.
+4. The main process sends each process only the blocks it needs.
+5. Every process multiplies its own blocks. Together they build **C = A × B**.
+6. The main process collects the pieces, puts **C** back together, and checks it against a normal NumPy multiply.
 
-- 10 × 10 = 100 output blocks
-- each rank computes 25 blocks
-- A is sent by process-grid row, B by process-grid column
+Example: 1000 × 1000 matrices, 100 × 100 blocks, and 4 processes.
 
-MPI collectives used:
+- The result is split into 10 × 10 = 100 pieces.
+- Each process computes 25 of those pieces.
+- Blocks of **A** are shared along a grid row. Blocks of **B** are shared along a grid column.
 
-| Operation | Purpose |
+MPI calls used:
+
+| Call | What it does |
 |---|---|
-| `MPI_Barrier` | Sync ranks before scatter / compute |
-| `MPI_Scatter` | Send each rank its input blocks |
-| `MPI_Gather` | Collect output blocks and timings at rank 0 |
+| `MPI_Barrier` | Waits until every process is ready |
+| `MPI_Scatter` | Sends each process its input blocks |
+| `MPI_Gather` | Sends the finished blocks back to the main process |
 
-The MPI ranks run as separate processes (often on one machine). They are not four physical computers.
+These processes usually run on one computer. They are separate programs, not four different machines.
 
 ## Requirements
 
