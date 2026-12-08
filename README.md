@@ -1,8 +1,8 @@
-# Distributed Matrix Multiplication Using MPI
+# Distributed Matrix Multiplication
 
 **Student Name:** Akash Ranjan Saikia  
 **Roll Number:** 230710007003  
-**Project:** Distributed Systems Assignment
+
 
 Terminal-only Python program that multiplies large matrices by splitting them into blocks and computing those blocks in parallel with MPI.
 
