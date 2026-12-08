@@ -26,7 +26,6 @@ from src.mpi_communication import (
     process_summaries,
     result_nbytes,
 )
-from src.performance import calculate_efficiency, calculate_speedup
 
 EVENT_PREFIX = "@@DMM_EVENT@@"
 
@@ -233,8 +232,6 @@ def run() -> int:
         verified = bool(np.array_equal(final_result, sequential_result))
         max_absolute_error = int(np.max(np.abs(final_result - sequential_result)))
         distributed_seconds = float(total_seconds)
-        speedup = calculate_speedup(sequential_seconds, distributed_seconds)
-        efficiency = calculate_efficiency(speedup, process_count)
 
         for stats in all_stats:
             if stats["rank"] == 0:
@@ -260,8 +257,6 @@ def run() -> int:
             "generation_seconds": generation_seconds,
             "sequential_seconds": float(sequential_seconds),
             "distributed_seconds": distributed_seconds,
-            "speedup": speedup,
-            "parallel_efficiency_percent": efficiency,
             "max_process_compute_seconds": max(
                 item["compute_seconds"] for item in all_stats
             ),

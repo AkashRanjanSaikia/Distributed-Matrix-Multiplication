@@ -72,7 +72,6 @@ The terminal prints:
 
 - configuration
 - execution trace (scatter, barrier, per-rank completion, gather)
-- speedup and parallel efficiency
 - per-process workload
 - a small preview of C
 
@@ -80,12 +79,6 @@ Results are saved under `results/run_<timestamp>/`:
 
 - `report.json` — timings and verification
 - `result_matrix.npy` — full result matrix
-
-## Tests
-
-```bash
-python -m unittest discover -s tests -v
-```
 
 ## Supported sizes
 
@@ -108,15 +101,6 @@ src/cli.py              # prompts, MPI launch, printed report
 src/matrix_operations.py
 src/mpi_communication.py
 src/mpi_worker.py       # MPI ranks: scatter, compute, gather
-src/performance.py
-tests/test_matrix.py
-```
-
-## Performance
-
-```text
-Speedup    = T_sequential / T_distributed
-Efficiency = Speedup / number_of_processes × 100
 ```
 
 Timings vary with machine load. Verification against sequential NumPy must pass for a successful run.

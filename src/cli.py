@@ -94,8 +94,6 @@ def _print_report(report: dict[str, Any], output_dir: Path) -> None:
     print(f"Max-rank computation    : {report['max_process_compute_seconds']:.6f} s")
     print(f"Max-rank output gather  : {report['max_process_gather_seconds']:.6f} s")
     print(f"Statistics gather       : {report['statistics_gather_seconds']:.6f} s")
-    print(f"Speedup                 : {report['speedup']:.3f}×")
-    print(f"Parallel efficiency     : {report['parallel_efficiency_percent']:.1f}%")
     print(f"Verification            : {'PASSED' if report['verified'] else 'FAILED'} "
           f"(maximum absolute error: {report['max_absolute_error']})")
 
